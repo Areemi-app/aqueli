@@ -618,8 +618,29 @@
 
 .sidebar[data-rail] .nav-item,
 .sidebar[data-rail] .nav-featured {
+  position: relative;
   justify-content: center;
+  gap: 0;
   padding: 0;
+}
+
+/* Le nombre de tâches du jour devient une pastille posée sur le coin du symbole : dans le flux, il
+   poussait le symbole hors de la capsule de l'écran ouvert et faisait défiler la barre en largeur. */
+.sidebar[data-rail] .nav-count {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border: 1.5px solid var(--aq-card-solid, var(--aq-popover-solid));
+  border-radius: 8px;
+  font-size: 10px;
+  line-height: 13px;
+}
+
+.sidebar[data-rail] .sidebar-scroll {
+  overflow-x: hidden;
 }
 
 .sidebar[data-rail] .nav-group-head {

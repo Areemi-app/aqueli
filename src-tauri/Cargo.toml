@@ -1,6 +1,6 @@
 [package]
 name = "aqueli"
-version = "2.0.0"
+version = "2.0.1"
 description = "Aqueli : productivité personnelle, locale et hors ligne"
 authors = ["Areemi"]
 license = "GPL-3.0-or-later"
