@@ -16,6 +16,12 @@ export function weekdayInitials(): string[] {
   return [...narrow.slice(1), narrow[0]!];
 }
 
+/** En-têtes des jours, du lundi au dimanche (« LUN MAR MER… », « MON TUE WED… »). */
+export function weekdayHeads(): string[] {
+  const short = weekdayNames("short").map((d) => withoutDot(d).toLocaleUpperCase(locale()));
+  return [...short.slice(1), short[0]!];
+}
+
 export function monthNames(style: "long" | "short"): string[] {
   const format = new Intl.DateTimeFormat(locale(), { month: style });
   return Array.from({ length: 12 }, (_, i) => format.format(new Date(2023, i, 15)));

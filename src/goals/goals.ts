@@ -145,7 +145,7 @@ export function progressOf(goal: Pick<Goal, "metric" | "target" | "unit" | "star
       const end = goal.targetDate && goal.targetDate < p.today ? goal.targetDate : p.today;
       let value = 0;
       if (p.habitDone) for (let day = goal.startDate; day <= end && value < 10_000; day = addDays(day, 1)) if (p.habitDone(day)) value += 1;
-      return make(value, total, `${value} / ${NUMBER.format(total)} ${goal.unit || "jours"}`);
+      return make(value, total, `${value} / ${NUMBER.format(total)} ${goal.unit || tr("jours")}`);
     }
   }
 }

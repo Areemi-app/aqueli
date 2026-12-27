@@ -10,9 +10,10 @@ import { dayItems, isMovable, type CalItem } from "./items";
 import type { DayMark } from "./specialDays";
 import { isoWeek } from "./calendarSettings";
 import { monthGrid } from "./view";
+import { weekdayHeads } from "../i18n/calendarNames";
 import { locale, readingKey, tr, trn } from "../i18n/i18n";
 
-const HEADS = ["LUN", "MAR", "MER", "JEU", "VEN", "SAM", "DIM"];
+const HEADS = weekdayHeads();
 /** Hauteurs d'une case (calendar.css) : numéro du jour, puis une ligne par élément. */
 const NUM_HEIGHT = 28;
 const CHIP_HEIGHT = 21;

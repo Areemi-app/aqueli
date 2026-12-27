@@ -140,7 +140,7 @@ function TransactionDialog({ transaction, kind, onClose, onSeries }: Transaction
             <label htmlFor={`${ids}-montant`} className="field-label">
               {tr("Montant")}
             </label>
-            <div className="field-box" data-invalid={error?.startsWith("Saisissez un montant") || undefined}>
+            <div className="field-box" data-invalid={error === tr("Saisissez un montant (par exemple 42,50).") || undefined}>
               <input id={`${ids}-montant`} className="field-input" inputMode="decimal" placeholder="0,00 €" value={form.amount} onChange={(e) => set({ amount: e.target.value })} data-autofocus />
             </div>
           </div>

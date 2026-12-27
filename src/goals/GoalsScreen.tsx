@@ -189,7 +189,7 @@ function GoalEditor({ goal, onClose, onSaved }: { goal?: Goal; onClose: () => vo
               <label htmlFor={`${ids}-cible`} className="field-label">
                 {form.metric === "habitude" ? tr("Nombre de jours") : tr("Valeur à atteindre")}
               </label>
-              <div className="field-box" data-invalid={error?.startsWith("Saisissez la valeur") || undefined}>
+              <div className="field-box" data-invalid={error === tr("Saisissez la valeur à atteindre (par exemple 20).") || undefined}>
                 <input id={`${ids}-cible`} className="field-input" inputMode="decimal" placeholder="20" value={targetText} onChange={(e) => setTargetText(e.target.value)} />
               </div>
             </div>
@@ -198,7 +198,7 @@ function GoalEditor({ goal, onClose, onSaved }: { goal?: Goal; onClose: () => vo
                 {tr("Unité")}
               </label>
               <div className="field-box">
-                <input id={`${ids}-unite`} className="field-input" maxLength={30} placeholder={form.metric === "habitude" ? "jours" : tr("livres, km, €…")} value={form.unit} onChange={(e) => set({ unit: e.target.value })} />
+                <input id={`${ids}-unite`} className="field-input" maxLength={30} placeholder={form.metric === "habitude" ? tr("jours") : tr("livres, km, €…")} value={form.unit} onChange={(e) => set({ unit: e.target.value })} />
               </div>
             </div>
           </div>
@@ -262,7 +262,7 @@ function Entries({ goal }: { goal: Goal }) {
       <h3 className="goal-section-title">{tr("Saisies")}</h3>
       <form className="goal-entry-form" onSubmit={submit}>
         <div className="field-box goal-entry-value">
-          <input className="field-input" inputMode="decimal" placeholder={`+ ${goal.unit || "valeur"}`} aria-label={tr("Valeur à ajouter")} value={value} onChange={(e) => setValue(e.target.value)} />
+          <input className="field-input" inputMode="decimal" placeholder={`+ ${goal.unit || tr("Valeur")}`} aria-label={tr("Valeur à ajouter")} value={value} onChange={(e) => setValue(e.target.value)} />
         </div>
         <div className="field-box">
           <input className="field-input" placeholder={tr("Note (facultatif)")} aria-label={tr("Note")} maxLength={200} value={note} onChange={(e) => setNote(e.target.value)} />
