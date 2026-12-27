@@ -2368,16 +2368,6 @@
   "en": "Cancellation: {title}"
  },
  {
-  "id": "1kblcwb",
-  "fr": "Adar",
-  "en": "Adar"
- },
- {
-  "id": "1hbwgoj",
-  "fr": "Adar II",
-  "en": "Adar II"
- },
- {
   "id": "1mbmu62",
   "fr": "Afficher le {date}",
   "en": "Show {date}"
@@ -2720,29 +2710,14 @@
   "en": "Purim"
  },
  {
-  "id": "12p9i16",
-  "fr": "Nisan",
-  "en": "Nisan"
- },
- {
   "id": "09s34w8",
   "fr": "Pessa'h",
   "en": "Passover"
  },
  {
-  "id": "00meq86",
-  "fr": "Sivan",
-  "en": "Sivan"
- },
- {
   "id": "0p70dly",
   "fr": "Chavouot",
   "en": "Shavuot"
- },
- {
-  "id": "1rmatrg",
-  "fr": "Tishri",
-  "en": "Tishrei"
  },
  {
   "id": "1ks010f",
@@ -2768,11 +2743,6 @@
   "id": "0udwznq",
   "fr": "Sim'hat Torah",
   "en": "Simchat Torah"
- },
- {
-  "id": "1jfffwt",
-  "fr": "Kislev",
-  "en": "Kislev"
  },
  {
   "id": "1uoa1gh",
@@ -2808,6 +2778,156 @@
   "id": "18pi64l",
   "fr": "Mawlid",
   "en": "Mawlid"
+ },
+ {
+  "id": "1153ljf",
+  "fr": "Asie",
+  "en": "Asia"
+ },
+ {
+  "id": "16p9kwh",
+  "fr": "Inde",
+  "en": "India"
+ },
+ {
+  "id": "14ukek4",
+  "fr": "Hindoues",
+  "en": "Hindu"
+ },
+ {
+  "id": "0fwisr2",
+  "fr": "Date indicative : elle peut varier d'un jour selon la région.",
+  "en": "Approximate date: it may vary by a day depending on the region."
+ },
+ {
+  "id": "0hnsmo7",
+  "fr": "Makar Sankranti, Pongal",
+  "en": "Makar Sankranti, Pongal"
+ },
+ {
+  "id": "0lzq6f7",
+  "fr": "Vasant Panchami",
+  "en": "Vasant Panchami"
+ },
+ {
+  "id": "117crdr",
+  "fr": "Maha Shivaratri",
+  "en": "Maha Shivaratri"
+ },
+ {
+  "id": "0bwzo67",
+  "fr": "Holi",
+  "en": "Holi"
+ },
+ {
+  "id": "0e6mtkd",
+  "fr": "Ugadi, Gudi Padwa",
+  "en": "Ugadi, Gudi Padwa"
+ },
+ {
+  "id": "1g73qvv",
+  "fr": "Vaisakhi",
+  "en": "Vaisakhi"
+ },
+ {
+  "id": "09gbck0",
+  "fr": "Rama Navami",
+  "en": "Rama Navami"
+ },
+ {
+  "id": "0y1bzkd",
+  "fr": "Mahavir Jayanti",
+  "en": "Mahavir Jayanti"
+ },
+ {
+  "id": "0a2fgnt",
+  "fr": "Hanuman Jayanti",
+  "en": "Hanuman Jayanti"
+ },
+ {
+  "id": "0l3lytb",
+  "fr": "Buddha Purnima",
+  "en": "Buddha Purnima"
+ },
+ {
+  "id": "08kel7j",
+  "fr": "Rath Yatra",
+  "en": "Rath Yatra"
+ },
+ {
+  "id": "1bkg52f",
+  "fr": "Raksha Bandhan",
+  "en": "Raksha Bandhan"
+ },
+ {
+  "id": "1wlzbeu",
+  "fr": "Janmashtami",
+  "en": "Janmashtami"
+ },
+ {
+  "id": "1j9oqpb",
+  "fr": "Ganesh Chaturthi",
+  "en": "Ganesh Chaturthi"
+ },
+ {
+  "id": "03sqlwq",
+  "fr": "Onam",
+  "en": "Onam"
+ },
+ {
+  "id": "0rnvmwp",
+  "fr": "Navaratri",
+  "en": "Navaratri"
+ },
+ {
+  "id": "17phs7y",
+  "fr": "Début de Navaratri",
+  "en": "Start of Navaratri"
+ },
+ {
+  "id": "1ee3xbg",
+  "fr": "Dussehra",
+  "en": "Dussehra"
+ },
+ {
+  "id": "0osmdyx",
+  "fr": "Karva Chauth",
+  "en": "Karva Chauth"
+ },
+ {
+  "id": "0s0c245",
+  "fr": "Dhanteras",
+  "en": "Dhanteras"
+ },
+ {
+  "id": "1dnovrx",
+  "fr": "Diwali",
+  "en": "Diwali"
+ },
+ {
+  "id": "050phpn",
+  "fr": "Bhai Dooj",
+  "en": "Bhai Dooj"
+ },
+ {
+  "id": "1ijnh0t",
+  "fr": "Chhath Puja",
+  "en": "Chhath Puja"
+ },
+ {
+  "id": "0f2lm4l",
+  "fr": "Guru Nanak Jayanti",
+  "en": "Guru Nanak Jayanti"
+ },
+ {
+  "id": "0ahgs0g",
+  "fr": "Gandhi Jayanti",
+  "en": "Gandhi Jayanti"
+ },
+ {
+  "id": "1ryjs5h",
+  "fr": "Makar Sankranti, Holi, Rama Navami, Janmashtami, Ganesh Chaturthi, Navaratri, Dussehra, Diwali. Dates indicatives, à un jour près selon la région.",
+  "en": "Makar Sankranti, Holi, Rama Navami, Janmashtami, Ganesh Chaturthi, Navaratri, Dussehra, Diwali. Approximate dates, to within a day depending on the region."
  },
  {
   "id": "1ylhoj6",

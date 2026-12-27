@@ -13,7 +13,7 @@ import { CalendarDisplaySettings } from "./CalendarDisplaySettings";
 import { TRADITIONS, type TraditionId } from "./traditions";
 import { tr } from "../i18n/i18n";
 
-const COUNTRY_GROUPS: Record<string, string> = { France: tr("France"), Europe: tr("Europe"), "Amérique du Nord": tr("Amérique du Nord"), Afrique: tr("Afrique"), Océanie: tr("Océanie") };
+const COUNTRY_GROUPS: Record<string, string> = { France: tr("France"), Europe: tr("Europe"), "Amérique du Nord": tr("Amérique du Nord"), Afrique: tr("Afrique"), Asie: tr("Asie"), Océanie: tr("Océanie") };
 const COUNTRY_OPTIONS = COUNTRIES.map((c) => ({ value: c.id, label: c.name, ...(c.group ? { group: COUNTRY_GROUPS[c.group] } : {}) }));
 
 /** Ce que chaque tradition ajoute au calendrier. */
@@ -22,6 +22,7 @@ const TRADITION_DETAILS: Record<TraditionId, string> = {
   orthodoxe: tr("Noël et Théophanie selon le calendrier julien, Pâques et Pentecôte orthodoxes."),
   juive: tr("Pourim, Pessa'h, Chavouot, Roch Hachana, Yom Kippour, Souccot, Hanoucca. Chaque fête commence la veille au soir."),
   musulmane: tr("Ramadan, Nuit du Destin, Aïd al-Fitr, Aïd al-Adha, Nouvel An de l'Hégire, Achoura, Mawlid. Dates indicatives, à un jour près selon l'observation de la lune."),
+  hindoue: tr("Makar Sankranti, Holi, Rama Navami, Janmashtami, Ganesh Chaturthi, Navaratri, Dussehra, Diwali. Dates indicatives, à un jour près selon la région."),
   asiatique: tr("Nouvel An lunaire (chinois, vietnamien…), fête des lanternes, des bateaux-dragons, de la mi-automne."),
   populaire: tr("Saint-Valentin, Chandeleur, fête des mères et des pères, fête de la musique, Halloween, changement d'heure."),
 };

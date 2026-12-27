@@ -50,7 +50,7 @@ function yearOf(settings: DaySettings, year: number) {
     for (const h of tradition.days(year, settings.country)) if (!taken.has(keyOf(h))) holidays.push(h);
   }
   holidays.sort((a, b) => byDay(a, b) || (a.kind === b.kind ? 0 : a.kind === "ferie" ? -1 : 1));
-  const periods = TRADITIONS.filter((t) => settings.traditions.includes(t.id)).flatMap((t) => t.periods?.(year) ?? []);
+  const periods = TRADITIONS.filter((t) => settings.traditions.includes(t.id)).flatMap((t) => t.periods?.(year, settings.country) ?? []);
   const result = { holidays, periods };
   if (yearCache.size > 200) yearCache.clear();
   yearCache.set(id, result);

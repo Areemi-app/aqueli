@@ -7,7 +7,8 @@
 import { addDays, weekday, type DayKey } from "../tasks/day";
 import { at, byDay, easter, HUE, nthWeekday, on, weekdayFrom, type Holiday } from "./holidays";
 import { australianHolidays, type AustralianState } from "./australia";
-import { lunarDays } from "./lunar";
+import { indianHolidays } from "./india";
+import { hijriId, lunarDays, MOON_NOTE } from "./lunar";
 import { tr } from "../i18n/i18n";
 
 export type CountryId =
@@ -37,6 +38,7 @@ export type CountryId =
   | "tn"
   | "sn"
   | "ci"
+  | "in"
   | "au-nsw"
   | "au-vic"
   | "au-qld"
@@ -49,7 +51,7 @@ export type CountryId =
 export interface Country {
   id: CountryId;
   name: string;
-  group: "" | "France" | "Europe" | "Amérique du Nord" | "Afrique" | "Océanie";
+  group: "" | "France" | "Europe" | "Amérique du Nord" | "Afrique" | "Asie" | "Océanie";
   holidays: (year: number) => Holiday[];
   /** Vacances scolaires par zone (France métropolitaine). */
   school?: boolean;
@@ -62,8 +64,6 @@ export interface Country {
    */
   clock?: "europe" | "amerique" | "australie";
 }
-
-export const MOON_NOTE = tr("Date indicative : elle peut varier d'un jour selon l'observation de la lune.");
 
 /** Dates de l'année liées à Pâques. */
 export function easterDays(year: number) {
@@ -83,9 +83,6 @@ export function easterDays(year: number) {
     feteDieu: addDays(e, 60),
   };
 }
-
-/** Identifiant d'une date du calendrier hégirien, commun aux pays et à la tradition musulmane. */
-export const hijriId = (month: number, day: number) => `hegire-${month}-${day}`;
 
 /** Fête musulmane du pays, à sa date du calendrier hégirien, sur un ou plusieurs jours. */
 function hijri(year: number, month: number, day: number, name: string, color: string, days = 1): Holiday[] {
@@ -448,7 +445,7 @@ export const COUNTRIES: readonly Country[] = [
       on(y, 11, 18, tr("Fête de l'Indépendance"), HUE.rouge),
       ...hijri(y, 10, 1, tr("Aïd al-Fitr"), HUE.emeraude),
       ...hijri(y, 12, 10, tr("Aïd al-Adha"), HUE.vert),
-      ...hijri(y, 1, 1, "1er Moharram", HUE.ambre),
+      ...hijri(y, 1, 1, tr("Nouvel An de l'Hégire"), HUE.ambre),
       ...hijri(y, 3, 12, tr("Aïd al-Mawlid"), HUE.cyan),
     ],
   },
@@ -529,6 +526,14 @@ export const COUNTRIES: readonly Country[] = [
       ...hijri(y, 12, 10, tr("Tabaski"), HUE.vert),
       ...hijri(y, 3, 12, tr("Maouloud"), HUE.cyan),
     ],
+  },
+  {
+    id: "in",
+    name: tr("Inde"),
+    group: "Asie",
+    holidays: indianHolidays,
+    mothers: (y) => nthWeekday(y, 5, 0, 2),
+    fathers: (y) => nthWeekday(y, 6, 0, 3),
   },
   ...australianStates(),
 ];

@@ -2,13 +2,14 @@
  * Fêtes des traditions cochées dans le calendrier (« Fêtes et traditions ») : ce ne sont pas des
  * jours fériés, mais des repères. Les dates lunaires viennent des calendriers d'Intl (`lunar.ts`).
  */
-import { addDays, makeDay, type DayKey } from "../tasks/day";
-import { countryOf, easterDays, hijriId, MOON_NOTE, type CountryId } from "./countries";
+import { addDays, daysBetween, makeDay, type DayKey } from "../tasks/day";
+import { countryOf, easterDays, type CountryId } from "./countries";
 import { at, HUE, nthWeekday, on, orthodoxEaster, weekdayFrom, type Holiday, type Period } from "./holidays";
-import { adarDays, lunarDays, type LunarCalendar } from "./lunar";
+import { hinduDays, INDIA_MOON_DELAY, navaratri } from "./india";
+import { adarDays, hijriId, lunarDays, MOON_NOTE, type LunarCalendar } from "./lunar";
 import { tr } from "../i18n/i18n";
 
-export type TraditionId = "chretienne" | "orthodoxe" | "juive" | "musulmane" | "asiatique" | "populaire";
+export type TraditionId = "chretienne" | "orthodoxe" | "juive" | "musulmane" | "hindoue" | "asiatique" | "populaire";
 
 export interface Tradition {
   id: TraditionId;
@@ -16,7 +17,7 @@ export interface Tradition {
   /** Couleur de la case à cocher. */
   color: string;
   days: (year: number, country: CountryId) => Holiday[];
-  periods?: (year: number) => Period[];
+  periods?: (year: number, country: CountryId) => Period[];
 }
 
 const EVE_NOTE = tr("La fête commence la veille au soir.");
@@ -27,9 +28,12 @@ const fete = (day: DayKey, name: string, color: string, note?: string) => at(day
 const lunar = (calendar: LunarCalendar, year: number, month: string | number, day: number, name: string, color: string, note?: string) =>
   lunarDays(calendar, year, month, day).map((d) => fete(d, name, color, note));
 
+/** Décalage d'observation de la lune dans le pays choisi. */
+const moonDelay = (country: CountryId) => (country === "in" ? INDIA_MOON_DELAY : 0);
+
 /** Fête du calendrier hégirien (date indicative), reconnue sous un autre nom dans un pays. */
-const hijriFeast = (year: number, month: number, day: number, name: string, color: string, note = MOON_NOTE) =>
-  lunar("islamic-umalqura", year, month, day, name, color, note).map((h) => ({ ...h, id: hijriId(month, day) }));
+const hijriFeast = (country: CountryId, year: number, month: number, day: number, name: string, color: string, note = MOON_NOTE) =>
+  lunar("islamic-umalqura", year, month, day, name, color, note).map((h) => ({ ...h, day: addDays(h.day, moonDelay(country)), id: hijriId(month, day) }));
 
 /**
  * Période lunaire de `length` jours qui commence à cette date. Celle qui a commencé l'année
@@ -42,11 +46,12 @@ function lunarPeriod(calendar: LunarCalendar, year: number, month: string | numb
 }
 
 /** Ramadan : du 1er ramadan à la veille de l'Aïd al-Fitr. */
-function ramadan(year: number): Period[] {
+function ramadan(year: number, country: CountryId): Period[] {
+  const delay = moonDelay(country);
   return [year - 1, year].flatMap((y) =>
     lunarDays("islamic-umalqura", y, 9, 1).map((from) => {
       const fitr = [...lunarDays("islamic-umalqura", y, 10, 1), ...lunarDays("islamic-umalqura", y + 1, 10, 1)].find((d) => d > from);
-      return { name: tr("Ramadan"), detail: "", from, to: fitr ? addDays(fitr, -1) : addDays(from, 29), color: HUE.indigo };
+      return { name: tr("Ramadan"), detail: "", from: addDays(from, delay), to: addDays(from, delay + (fitr ? daysBetween(from, fitr) - 1 : 29)), color: HUE.indigo };
     }),
   );
 }
@@ -107,35 +112,42 @@ export const TRADITIONS: readonly Tradition[] = [
     color: HUE.bleu,
     days: (y) => [
       ...adarDays(y, 14).map((d) => fete(d, tr("Pourim"), HUE.prune, EVE_NOTE)),
-      ...lunar("hebrew", y, tr("Nisan"), 15, tr("Pessa'h"), HUE.bleu, EVE_NOTE),
-      ...lunar("hebrew", y, tr("Sivan"), 6, tr("Chavouot"), HUE.vert, EVE_NOTE),
-      ...lunar("hebrew", y, tr("Tishri"), 1, tr("Roch Hachana"), HUE.ambre, EVE_NOTE),
-      ...lunar("hebrew", y, tr("Tishri"), 2, tr("Roch Hachana (2e jour)"), HUE.ambre),
-      ...lunar("hebrew", y, tr("Tishri"), 10, tr("Yom Kippour"), HUE.indigo, EVE_NOTE),
-      ...lunar("hebrew", y, tr("Tishri"), 15, tr("Souccot"), HUE.emeraude, EVE_NOTE),
-      ...lunar("hebrew", y, tr("Tishri"), 23, tr("Sim'hat Torah"), HUE.jaune, EVE_NOTE),
-      ...lunar("hebrew", y, tr("Kislev"), 25, tr("Hanoucca"), HUE.ciel, EVE_NOTE),
+      ...lunar("hebrew", y, "Nisan", 15, tr("Pessa'h"), HUE.bleu, EVE_NOTE),
+      ...lunar("hebrew", y, "Sivan", 6, tr("Chavouot"), HUE.vert, EVE_NOTE),
+      ...lunar("hebrew", y, "Tishri", 1, tr("Roch Hachana"), HUE.ambre, EVE_NOTE),
+      ...lunar("hebrew", y, "Tishri", 2, tr("Roch Hachana (2e jour)"), HUE.ambre),
+      ...lunar("hebrew", y, "Tishri", 10, tr("Yom Kippour"), HUE.indigo, EVE_NOTE),
+      ...lunar("hebrew", y, "Tishri", 15, tr("Souccot"), HUE.emeraude, EVE_NOTE),
+      ...lunar("hebrew", y, "Tishri", 23, tr("Sim'hat Torah"), HUE.jaune, EVE_NOTE),
+      ...lunar("hebrew", y, "Kislev", 25, tr("Hanoucca"), HUE.ciel, EVE_NOTE),
     ],
     periods: (y) => [
-      ...lunarPeriod("hebrew", y, tr("Nisan"), 15, 8, tr("Pessa'h"), HUE.bleu),
-      ...lunarPeriod("hebrew", y, tr("Tishri"), 15, 7, tr("Souccot"), HUE.emeraude),
-      ...lunarPeriod("hebrew", y, tr("Kislev"), 25, 8, tr("Hanoucca"), HUE.ciel),
+      ...lunarPeriod("hebrew", y, "Nisan", 15, 8, tr("Pessa'h"), HUE.bleu),
+      ...lunarPeriod("hebrew", y, "Tishri", 15, 7, tr("Souccot"), HUE.emeraude),
+      ...lunarPeriod("hebrew", y, "Kislev", 25, 8, tr("Hanoucca"), HUE.ciel),
     ],
   },
   {
     id: "musulmane",
     name: tr("Musulmanes"),
     color: HUE.emeraude,
-    days: (y) => [
-      ...hijriFeast(y, 9, 1, tr("Début du ramadan"), HUE.indigo),
-      ...hijriFeast(y, 9, 27, tr("Nuit du Destin"), HUE.violet, `${tr("Nuit du 26 au 27 ramadan.")} ${MOON_NOTE}`),
-      ...hijriFeast(y, 10, 1, tr("Aïd al-Fitr"), HUE.emeraude),
-      ...hijriFeast(y, 12, 10, tr("Aïd al-Adha"), HUE.vert),
-      ...hijriFeast(y, 1, 1, tr("Nouvel An de l'Hégire"), HUE.ambre),
-      ...hijriFeast(y, 1, 10, tr("Achoura"), HUE.indigo),
-      ...hijriFeast(y, 3, 12, tr("Mawlid"), HUE.cyan),
+    days: (y, country) => [
+      ...hijriFeast(country, y, 9, 1, tr("Début du ramadan"), HUE.indigo),
+      ...hijriFeast(country, y, 9, 27, tr("Nuit du Destin"), HUE.violet, `${tr("Nuit du 26 au 27 ramadan.")} ${MOON_NOTE}`),
+      ...hijriFeast(country, y, 10, 1, tr("Aïd al-Fitr"), HUE.emeraude),
+      ...hijriFeast(country, y, 12, 10, tr("Aïd al-Adha"), HUE.vert),
+      ...hijriFeast(country, y, 1, 1, tr("Nouvel An de l'Hégire"), HUE.ambre),
+      ...hijriFeast(country, y, 1, 10, tr("Achoura"), HUE.indigo),
+      ...hijriFeast(country, y, 3, 12, tr("Mawlid"), HUE.cyan),
     ],
     periods: ramadan,
+  },
+  {
+    id: "hindoue",
+    name: tr("Hindoues"),
+    color: HUE.orange,
+    days: hinduDays,
+    periods: navaratri,
   },
   {
     id: "asiatique",

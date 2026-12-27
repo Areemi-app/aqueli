@@ -95,7 +95,7 @@ describe("jours fériés par pays", () => {
 
 describe("fêtes et traditions", () => {
   const days = (id: string, year: number) => TRADITIONS.find((t) => t.id === id)!.days(year, "fr").map((h) => `${h.day} ${h.name}`);
-  const periods = (id: string, year: number) => TRADITIONS.find((t) => t.id === id)!.periods!(year).map((p) => `${p.name} ${p.from} ${p.to}`);
+  const periods = (id: string, year: number) => TRADITIONS.find((t) => t.id === id)!.periods!(year, "fr").map((p) => `${p.name} ${p.from} ${p.to}`);
 
   it("calcule les fêtes juives, chinoises et musulmanes d'après leur calendrier", () => {
     expect(days("juive", 2026)).toEqual(expect.arrayContaining(["2026-09-12 Roch Hachana", "2026-09-21 Yom Kippour", "2026-04-02 Pessa'h", "2026-03-03 Pourim"]));
@@ -122,7 +122,7 @@ describe("fêtes et traditions", () => {
     const tabaski = holidaysBetween(settings({ country: "sn", traditions: ["musulmane"] }), "2026-05-27", "2026-05-27");
     expect(tabaski.map((h) => h.name)).toEqual(["Tabaski"]);
     const moharram = holidaysBetween(settings({ country: "ma", traditions: ["musulmane"] }), "2026-06-16", "2026-06-16");
-    expect(moharram.map((h) => h.name)).toEqual(["1er Moharram"]);
+    expect(moharram.map((h) => h.name)).toEqual(["Nouvel An de l'Hégire"]);
   });
 });
 

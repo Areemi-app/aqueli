@@ -6,6 +6,11 @@
 import { dayKey, type DayKey } from "../tasks/day";
 import { tr } from "../i18n/i18n";
 
+export const MOON_NOTE = tr("Date indicative : elle peut varier d'un jour selon l'observation de la lune.");
+
+/** Identifiant d'une date du calendrier hégirien, commun aux pays et à la tradition musulmane. */
+export const hijriId = (month: number, day: number) => `hegire-${month}-${day}`;
+
 export type LunarCalendar = "islamic-umalqura" | "hebrew" | "chinese";
 
 const cache = new Map<string, Map<string, DayKey[]>>();
@@ -52,5 +57,5 @@ export function lunarDays(calendar: LunarCalendar, year: number, month: string |
 
 /** Purim et les fêtes d'Adar : Adar II les années embolismiques, Adar les autres. */
 export function adarDays(year: number, day: number): DayKey[] {
-  return [...lunarDays("hebrew", year, tr("Adar"), day), ...lunarDays("hebrew", year, tr("Adar II"), day)];
+  return [...lunarDays("hebrew", year, "Adar", day), ...lunarDays("hebrew", year, "Adar II", day)];
 }
